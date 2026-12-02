@@ -39,3 +39,7 @@ Guidance is current to the review date and may change. ICO privacy guidance note
 ## Browser-test transport
 
 The loopback compatibility server uses a one-day ephemeral TLS certificate generated in the CI runner's temporary directory. Playwright accepts that local self-signed certificate only for the test fixture. Production certificates are not bypassed and production CSP/HSTS are not relaxed. This avoids WebKit upgrading HTTP asset URLs while the initial page is served from an HTTP-only fixture, and allows the same deployment headers to be tested across all engines.
+
+## Completed verification
+
+The final HTTPS compatibility run succeeded: GitHub Actions run 46960474347, code commit 9483e0a23b1a94794a09d0aa1289c34e2a8242bc, 147/147 browser checks across Chromium, Firefox and WebKit and 15/15 Node checks. The local WCAG/layout matrix passed 44/44 cases. See `tests/QA.md` for coverage, the corrected HTTP-only fixture issue and remaining manual/legal limitations. The policies remain drafts because a software test cannot establish the practice's actual data handling or professional authorisation.

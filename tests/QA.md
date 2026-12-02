@@ -25,3 +25,17 @@ Telephone and WhatsApp numbers were matched to the original published website; n
 ## Original-font and courthouse update
 
 Restored the original site's Playfair Display headings and Open Sans body text, verified against its published CSS. Fonts remain local assets with their licences. Repeated the full 40-case browser matrix after the font change: 40 passed, zero axe violations, zero horizontal overflow. Replaced the interim image with Utku Kaplan's Royal Courts of Justice photograph, then checked the final homepage at 320, 375, 768 and 1366 pixels: all four passed. Desktop and mobile crops were visually reviewed. The ten automated tests and production build also pass.
+
+## UK technical review and three-engine compatibility — final result
+
+This section supersedes the earlier statement that Firefox and WebKit had not been tested.
+
+Final tested code commit: `9483e0a23b1a94794a09d0aa1289c34e2a8242bc`. GitHub Actions run `46960474347`, “Website accessibility and compatibility”, completed successfully on 2 December 2026. The actual run logs report **147 passed (1.8m)**. That is 49 cases each in Chromium, Firefox and WebKit: all 26 desktop routes, 18 narrow-viewport cases, and five functional/accessibility scenarios per engine. The 15 Node tests and production build also passed in that run. Browser fixtures use HTTPS and the configured CSP/HSTS. Font loading is explicitly checked rather than inferred from a fallback rendering. WebKit tests are engine tests, not a claim of testing every Safari version or physical Apple device.
+
+The local Chrome browser audit additionally passed **44/44** WCAG/layout cases, including all four new policy/information pages. Manual checks confirmed the enquiry error summary is announced and focused and that video players remain absent before a visitor opts in. Formatting checks passed. The production dependency audit reports zero vulnerabilities; the production site has no runtime package dependencies. This is not a penetration test.
+
+First CI run: Chromium and Firefox passed 98 cases. WebKit did not load the HTTP fixture's assets as intended under the production HTTPS-upgrade policy; all 49 WebKit cases failed. The fixture was corrected to HTTPS using an ephemeral loopback certificate, with production headers retained, and all three engines were rerun. No browser rule was skipped, no axe rule was disabled and production CSP/HSTS were not weakened to obtain the passing result.
+
+Implemented improvements include keyboard focus for skip navigation, a linked and focused enquiry-error summary, protection against accidental GET submission of enquiry text, required-field guidance, first-party video posters, explicit per-video loading/unloading, an accessibility statement, cookie information, verified company disclosures and draft privacy/complaints notices. Regulatory badges and unverified solicitor-title assertions have not been published as verified facts.
+
+Outstanding: disabled-user and screen-reader testing; verified captions/transcripts/audio descriptions for every historical video; physical-device and older-browser testing; final-domain response-header and PayPal merchant checks; live payment capture; actual business processing/retention/transfer arrangements; current professional authorisation; and client approval of the draft policies. The recorded technical test pass is not a certificate of full WCAG conformance or legal compliance.

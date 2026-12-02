@@ -45,3 +45,7 @@ The implementation targets WCAG 2.2 AA, with a voluntary accessibility statement
 Third-party YouTube images and players are blocked during ordinary browsing. Video players load only after an explicit, per-video choice and can be unloaded. Fonts and posters are local. No blanket cookie consent or mandatory marketing consent is imposed. PayPal loads only when a visitor requests checkout.
 
 The compatibility suite (`npm run test:browsers`) covers Chromium, Firefox and WebKit, all 26 desktop routes, six key routes at three narrow widths, keyboard navigation, enquiry validation, search, preselection, video controls and text spacing. The GitHub Actions workflow builds, runs unit checks, installs those engines and executes the suite without repository secrets. Results must be checked in the actual workflow run; a configured test is not a passing test.
+
+### Recorded compatibility result
+
+GitHub Actions run 46960474347 passed all 147 browser cases (Chromium, Firefox and WebKit) and all 15 code checks for source commit 9483e0a23b1a94794a09d0aa1289c34e2a8242bc. The local Chrome audit passed all 44 cases. Results and remaining limitations are detailed in `tests/QA.md`; this is technical verification, not an independent accessibility certificate or legal approval of the draft policies.
