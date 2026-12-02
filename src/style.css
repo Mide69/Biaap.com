@@ -2203,6 +2203,11 @@ html:not([data-palette="green"]) .whatsapp:hover {
   background: #132b49;
   color: white;
 }
+.comparison-device button[aria-pressed="false"] {
+  background: white;
+  color: #132b49;
+  border-color: #9aa9bb;
+}
 .comparison-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
