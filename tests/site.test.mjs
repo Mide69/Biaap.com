@@ -44,6 +44,10 @@ test("fonts are local and responsive, reduced motion and focus styles are includ
   const css = readFileSync(path.join(root, "style.css"), "utf8");
   assert.doesNotMatch(css, /fonts.googleapis.com/);
   assert.match(css, /@font-face/);
+  assert.match(css, /Open Sans/);
+  assert.match(css, /Playfair Display/);
+  assert.match(css, /courthouse.webp/);
+  assert.doesNotMatch(css, /DM Sans|Libre Caslon Display/);
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /focus-visible/);
   assert.match(css, /1050px/);

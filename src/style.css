@@ -1,37 +1,69 @@
 @font-face {
-  font-family: "DM Sans";
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(/assets/fonts/original-font-0.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(/assets/fonts/original-font-1.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(/assets/fonts/original-font-2.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(/assets/fonts/original-font-3.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/original-font-4.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Playfair Display";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(/assets/fonts/font-0.ttf) format("truetype");
+  src: url(/assets/fonts/original-font-5.ttf) format("truetype");
 }
 @font-face {
-  font-family: "DM Sans";
+  font-family: "Playfair Display";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(/assets/fonts/font-1.ttf) format("truetype");
+  src: url(/assets/fonts/original-font-6.ttf) format("truetype");
 }
 @font-face {
-  font-family: "DM Sans";
+  font-family: "Playfair Display";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(/assets/fonts/font-2.ttf) format("truetype");
+  src: url(/assets/fonts/original-font-7.ttf) format("truetype");
 }
 @font-face {
-  font-family: "DM Sans";
+  font-family: "Playfair Display";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(/assets/fonts/font-3.ttf) format("truetype");
-}
-@font-face {
-  font-family: "Libre Caslon Display";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/assets/fonts/font-4.ttf) format("truetype");
+  src: url(/assets/fonts/original-font-8.ttf) format("truetype");
 }
 
 :root {
@@ -52,7 +84,7 @@ html {
 body {
   margin: 0;
   font:
-    16px/1.7 "DM Sans",
+    16px/1.7 "Open Sans",
     Arial,
     sans-serif;
   color: var(--ink);
@@ -227,7 +259,7 @@ header {
 .hero-photo {
   position: absolute;
   inset: 0;
-  background: url("/assets/london.webp") center 55% / cover;
+  background: url("/assets/courthouse.webp") center 55% / cover;
 }
 .hero-shade {
   position: absolute;
@@ -257,7 +289,7 @@ header {
 }
 .hero h1 {
   font:
-    clamp(50px, 5.4vw, 79px)/1.04 "Libre Caslon Display",
+    clamp(50px, 5.4vw, 79px)/1.04 "Playfair Display",
     Georgia,
     serif;
   letter-spacing: -0.02em;
@@ -314,7 +346,7 @@ h2 em {
 }
 .hero-note b {
   font:
-    26px/1.2 "Libre Caslon Display",
+    26px/1.2 "Playfair Display",
     Georgia,
     serif;
 }
@@ -352,7 +384,7 @@ h2 em {
 }
 h2 {
   font:
-    48px/1.13 "Libre Caslon Display",
+    48px/1.13 "Playfair Display",
     Georgia,
     serif;
   letter-spacing: -0.02em;
@@ -458,7 +490,7 @@ p {
   background: var(--ink);
   color: white;
   font:
-    27px/1.25 "Libre Caslon Display",
+    27px/1.25 "Playfair Display",
     Georgia,
     serif;
   padding: 24px 32px;
@@ -521,7 +553,7 @@ figure {
 }
 .quote-grid blockquote {
   font:
-    31px/1.45 "Libre Caslon Display",
+    31px/1.45 "Playfair Display",
     Georgia,
     serif;
   margin: 12px 0 25px;
@@ -556,14 +588,14 @@ figcaption span {
 }
 .price {
   font:
-    54px "Libre Caslon Display",
+    54px "Playfair Display",
     Georgia,
     serif;
   margin: 15px 0 20px;
 }
 .price span {
   font:
-    13px "DM Sans",
+    13px "Open Sans",
     Arial;
   color: var(--muted);
 }
@@ -629,7 +661,7 @@ figcaption span {
 }
 .resource-copy h3 {
   font:
-    36px/1.15 "Libre Caslon Display",
+    36px/1.15 "Playfair Display",
     Georgia,
     serif;
 }
@@ -739,7 +771,7 @@ footer {
 }
 .pagehero h1 {
   font:
-    66px/1.05 "Libre Caslon Display",
+    66px/1.05 "Playfair Display",
     Georgia,
     serif;
   margin: 0 0 25px;
@@ -789,7 +821,7 @@ footer {
 }
 .sticky-card h3 {
   font:
-    36px/1.2 "Libre Caslon Display",
+    36px/1.2 "Playfair Display",
     Georgia,
     serif;
   margin-top: 0;
@@ -943,7 +975,7 @@ input[type="checkbox"] {
 .quote-card blockquote {
   margin: 15px 0 25px;
   font:
-    25px/1.5 "Libre Caslon Display",
+    25px/1.5 "Playfair Display",
     Georgia,
     serif;
 }
@@ -1849,5 +1881,39 @@ h2 em {
   }
   .nav {
     gap: 5px;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+.hero h1 {
+  font-size: clamp(2.7rem, 4.7vw, 4.4rem);
+  line-height: 1.17;
+}
+.hero-photo {
+  background-position: 70% center;
+}
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: clamp(2rem, 9.2vw, 2.6rem);
+  }
+  .hero-photo {
+    background-position: 65% center;
+  }
+}
+
+.hero-photo {
+  background-position: center 72%;
+}
+.hero-note {
+  background: rgba(7, 34, 31, 0.86);
+  padding: 16px 20px;
+}
+@media (max-width: 600px) {
+  .hero-photo {
+    background-position: center 65%;
   }
 }

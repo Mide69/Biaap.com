@@ -21,3 +21,7 @@ Automated axe results are not a complete accessibility certification. Real assis
 PayPal availability varies by merchant, domain, buyer, region and funding eligibility. A live/sandbox financial transaction was not performed. The original browser-based integration has no backend invoice reconciliation or fulfilment, and the practice must verify receipts in PayPal. The form prepares an email in the visitor's mail application; it does not provide server-side message delivery or automatic appointment confirmation.
 
 Telephone and WhatsApp numbers were matched to the original published website; no call or message was sent. Client review of professional disclosures, current fees, privacy/complaints policies and domain settings remains necessary before replacing biaap.com.
+
+## Original-font and courthouse update
+
+Restored the original site's Playfair Display headings and Open Sans body text, verified against its published CSS. Fonts remain local assets with their licences. Repeated the full 40-case browser matrix after the font change: 40 passed, zero axe violations, zero horizontal overflow. Replaced the interim image with Utku Kaplan's Royal Courts of Justice photograph, then checked the final homepage at 320, 375, 768 and 1366 pixels: all four passed. Desktop and mobile crops were visually reviewed. The ten automated tests and production build also pass.

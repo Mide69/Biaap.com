@@ -32,7 +32,7 @@ For the local browser audit, run `npm run build` then `node scripts/prepare-brow
 
 Reviewed 2 December 2026: https://www.biaap.com/ and its contact-biaap, pay-online, fees-biaap, testimonials, vlog and attorney/tokunbo-olagbaiye pages. Calls: +44 20 8309 8808. WhatsApp: +44 7908 628240. Email: info@biaap.com; alternative infobiaap@mail.com. Address: 115 Reidhaven Road, London SE18 1BX. Hours: Monday–Friday 09:30–17:30.
 
-The original website's logo and favicon are downloaded assets. Founder photographs are retained locally and converted to WebP; the supplementary London photograph is from Unsplash. Fonts are locally served DM Sans and Libre Caslon Display from Google Fonts, under the SIL Open Font License; licence files are included alongside them.
+The original website's logo and favicon are downloaded assets. Founder photographs are retained locally and converted to WebP; the supplementary Royal Courts of Justice photograph is by Utku Kaplan on Unsplash (https://unsplash.com/photos/hjSMnilsL64). Fonts are locally served Open Sans and Playfair Display, matching the original BIAAP website from Google Fonts, under the SIL Open Font License; licence files are included alongside them.
 
 Design references reviewed were Richmond Chambers (service organisation), Fragomen (editorial presentation), and DavidsonMorris (clear consultation access). This is an original design, not a reproduction of their templates, content or brand.
 
