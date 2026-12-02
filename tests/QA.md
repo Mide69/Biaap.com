@@ -1,4 +1,4 @@
-# Verification record — 2 December 2026
+# Verification record: 2 December 2026
 
 ## Final navy design review
 
@@ -34,7 +34,7 @@ Telephone and WhatsApp numbers were matched to the original published website; n
 
 Restored the original site's Playfair Display headings and Open Sans body text, verified against its published CSS. Fonts remain local assets with their licences. Repeated the full 40-case browser matrix after the font change: 40 passed, zero axe violations, zero horizontal overflow. Replaced the interim image with Utku Kaplan's Royal Courts of Justice photograph, then checked the final homepage at 320, 375, 768 and 1366 pixels: all four passed. Desktop and mobile crops were visually reviewed. The ten automated tests and production build also pass.
 
-## UK technical review and three-engine compatibility — final result
+## UK technical review and three-engine compatibility: final result
 
 This section supersedes the earlier statement that Firefox and WebKit had not been tested.
 

@@ -1,4 +1,4 @@
-# UK website review — 2 December 2026
+# UK website review: 2 December 2026
 
 Status: technical improvements implemented; client legal/policy approval remains outstanding. This is not legal certification or an assertion of full compliance.
 

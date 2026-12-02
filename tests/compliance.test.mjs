@@ -32,7 +32,7 @@ test("every page exposes company identity and the accessibility, privacy and com
 test("draft policies are explicitly identified and contain no invented registration", () => {
   for (const slug of ["privacy", "complaints"]) {
     const html = readFileSync(path.join(root, slug, "index.html"), "utf8");
-    assert.match(html, /Draft — awaiting client approval/);
+    assert.match(html, /Draft: awaiting client approval/);
     assert.doesNotMatch(
       html,
       /authorised and regulated by the Solicitors Regulation Authority/,
