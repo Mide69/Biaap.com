@@ -9,15 +9,20 @@ export default defineConfig({
     ["list"],
     ["html", { open: "never", outputFolder: "playwright-report" }],
   ],
-  use: { baseURL: "http://127.0.0.1:4174", trace: "retain-on-failure" },
+  use: {
+    ignoreHTTPSErrors: true,
+    baseURL: "https://127.0.0.1:4174",
+    trace: "retain-on-failure",
+  },
   projects: [
     { name: "chromium", use: { browserName: "chromium" } },
     { name: "firefox", use: { browserName: "firefox" } },
     { name: "webkit", use: { browserName: "webkit" } },
   ],
   webServer: {
+    ignoreHTTPSErrors: true,
     command: "node scripts/serve-test.mjs",
-    url: "http://127.0.0.1:4174",
+    url: "https://127.0.0.1:4174",
     reuseExistingServer: !process.env.CI,
   },
 });

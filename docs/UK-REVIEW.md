@@ -10,7 +10,7 @@ UK GDPR / Data Protection Act 2018 and PECR: ordinary browsing now uses local fo
 
 Company disclosure: Companies House confirms Brightway Immigration and Asylum Practitioners Limited, company 07083914, registered office 115 Reidhaven Road, London, England, SE18 1BX. These details and the England-and-Wales registration are displayed throughout. Company registration is distinguished from professional regulation.
 
-Professional transparency: the regulator, current authorisation, permitted work and applicable complaints route are not yet verified. A third-party directory describes IAA regulation, while the existing website describes the founder as a solicitor. Neither justifies inventing an SRA authorisation or badge. The client must resolve the current status before domain launch. SRA Transparency Rules apply only if the actual business/individual arrangements bring it within their scope; IAA requirements must be assessed if applicable. Published fees alone do not complete the SRA requirements for scope, VAT, disbursements, personnel, stages and timescales.
+Professional transparency: the regulator, current authorisation, permitted work and applicable complaints route are not yet verified. A third-party directory describes IAA regulation, while the existing website describes the founder as a solicitor. Neither justifies inventing an SRA authorisation or badge. The unverified solicitor-title assertion in the migrated biography has been changed to immigration-adviser wording pending confirmation. The client must resolve the current status before domain launch. SRA Transparency Rules apply only if the actual business/individual arrangements bring it within their scope; IAA requirements must be assessed if applicable. Published fees alone do not complete the SRA requirements for scope, VAT, disbursements, personnel, stages and timescales.
 
 Headers: content security policy restricts script, frame, font and connection origins, blocks objects and restricts framing/base URLs; HTTPS, MIME, referrer and permissions protections are configured. Confirm the actual deployed response headers and PayPal eligibility on the final domain. No Vercel deployment has been claimed where permissions prevent one.
 
@@ -35,3 +35,7 @@ No claim is made that a policy draft alone makes the business legally compliant.
 - https://www.gov.uk/find-an-immigration-adviser/complain-about-an-adviser
 
 Guidance is current to the review date and may change. ICO privacy guidance notes review following the Data (Use and Access) Act; operational legal assessment remains necessary.
+
+## Browser-test transport
+
+The loopback compatibility server uses a one-day ephemeral TLS certificate generated in the CI runner's temporary directory. Playwright accepts that local self-signed certificate only for the test fixture. Production certificates are not bypassed and production CSP/HSTS are not relaxed. This avoids WebKit upgrading HTTP asset URLs while the initial page is served from an HTTP-only fixture, and allows the same deployment headers to be tested across all engines.

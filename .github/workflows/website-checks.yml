@@ -2,6 +2,7 @@ name: Website accessibility and compatibility
 on:
   push:
     branches: [main]
+    paths-ignore: ["docs/**", "README.md", "tests/QA.md"]
   pull_request:
 permissions:
   contents: read

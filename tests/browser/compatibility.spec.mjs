@@ -42,6 +42,7 @@ for (const route of routes) {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.fonts.size)).toBeGreaterThan(0);
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("main")).toBeVisible();
     expect(
@@ -60,6 +61,7 @@ for (const route of routes) {
       ),
     ).toBe(true);
     expect(errors).toEqual([]);
+    await expect(page.locator("body")).toHaveCSS("font-family", /Open Sans/);
     expect(external).toEqual([]);
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -80,6 +82,7 @@ for (const route of [
       await page.setViewportSize({ width, height: 900 });
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => document.fonts.size)).toBeGreaterThan(0);
       expect(
         await page.evaluate(
           () =>
