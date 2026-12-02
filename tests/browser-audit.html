@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>BIAAP accessibility and responsive QA</title
+  ><style>
+    body {
+      font: 16px Arial;
+      margin: 20px;
+    }
+    iframe {
+      height: 900px;
+      border: 1px solid #bbb;
+      display: block;
+    }
+    pre {
+      white-space: pre-wrap;
+      max-width: 1100px;
+    }
+    button {
+      padding: 12px;
+      margin: 8px;
+    }
+    #results {
+      background: #eef5ee;
+      padding: 20px;
+    }
+  </style>
+  <h1>BIAAP browser QA</h1>
+  <p>
+    Automated WCAG 2.2 AA audit and layout overflow checks. No payment is
+    created or submitted.
+  </p>
+  <button id="run">Run accessibility and layout checks</button
+  ><button id="mobile">Show mobile homepage</button
+  ><button id="desktop">Show desktop homepage</button>
+  <pre id="results" role="status">Ready</pre>
+  <iframe id="frame" title="Website under test" width="1366" src="/"></iframe>
+  <script>
+    const frame = document.getElementById("frame"),
+      out = document.getElementById("results");
+    const routes = [
+      "/",
+      "/services/",
+      "/services/family-visas/",
+      "/services/skilled-worker/",
+      "/services/asylum/",
+      "/services/appeals/",
+      "/services/settlement/",
+      "/services/citizenship/",
+      "/services/student-visas/",
+      "/services/visitor-visas/",
+      "/services/eu-settlement/",
+      "/services/detention-bail/",
+      "/services/divorce-family/",
+      "/about/",
+      "/fees/",
+      "/contact/",
+      "/consultation/",
+      "/testimonials/",
+      "/insights/",
+      "/guides/preparing-for-consultation/",
+      "/privacy/",
+      "/pay-online/",
+    ];
+    async function load(route, width) {
+      frame.width = width;
+      await new Promise((resolve) => {
+        frame.onload = resolve;
+        frame.src = route;
+      });
+      await frame.contentDocument.fonts.ready;
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
+    }
+    document.getElementById("mobile").onclick = () => {
+      out.hidden = true;
+      load("/", 375);
+    };
+    document.getElementById("desktop").onclick = () => load("/", 1366);
+    document.getElementById("run").onclick = async () => {
+      out.hidden = false;
+      const rows = [];
+      const cases = [
+        ...routes.map((r) => [r, 1366]),
+        ...[
+          "/",
+          "/services/",
+          "/contact/",
+          "/consultation/",
+          "/fees/",
+          "/pay-online/",
+        ].flatMap((r) => [320, 375, 768].map((w) => [r, w])),
+      ];
+      for (const [route, width] of cases) {
+        out.textContent =
+          "Checking " +
+          route +
+          " at " +
+          width +
+          "px (" +
+          (rows.length + 1) +
+          "/" +
+          cases.length +
+          ")";
+        await load(route, width);
+        const doc = frame.contentDocument;
+        const script = doc.createElement("script");
+        script.src = "/qa/axe.min.js";
+        await new Promise((resolve, reject) => {
+          script.onload = resolve;
+          script.onerror = reject;
+          doc.head.append(script);
+        });
+        const result = await frame.contentWindow.axe.run(doc, {
+          runOnly: {
+            type: "tag",
+            values: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"],
+          },
+        });
+        rows.push({
+          route,
+          width,
+          overflow:
+            doc.documentElement.scrollWidth > doc.documentElement.clientWidth,
+          violations: result.violations.map((v) => ({
+            id: v.id,
+            impact: v.impact,
+            nodes: v.nodes.map((n) => ({
+              target: n.target,
+              summary: n.failureSummary,
+            })),
+          })),
+          images: [...doc.images]
+            .filter((i) => i.complete && i.naturalWidth === 0)
+            .map((i) => i.src),
+        });
+      }
+      out.textContent = JSON.stringify(
+        {
+          cases: rows.length,
+          failed: rows.filter(
+            (r) => r.overflow || r.violations.length || r.images.length,
+          ),
+          passed: rows.filter(
+            (r) => !r.overflow && !r.violations.length && !r.images.length,
+          ).length,
+        },
+        null,
+        2,
+      );
+    };
+  </script>
+</html>

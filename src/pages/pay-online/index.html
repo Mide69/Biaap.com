@@ -1,0 +1,98 @@
+<section class="pagehero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="/">Home</a> / Pay online</div>
+    <span class="eyebrow">PAYMENTS</span>
+    <h1>A simple way<br />to pay your fees.</h1>
+    <p>
+      Pay an agreed professional fee or consultation charge through BIAAP’s
+      PayPal checkout.
+    </p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap contact-layout">
+    <div>
+      <h2>Choose how you pay.</h2>
+      <p>
+        Use PayPal, or an eligible debit or credit card option offered by
+        PayPal. Available payment methods depend on your location and PayPal’s
+        eligibility checks.
+      </p>
+      <div class="contact-item">
+        <h3>Telephone or WhatsApp · £52</h3>
+        <p>
+          After payment, call 020 8309 8808 to confirm receipt and arrange your
+          consultation. Payment does not automatically book an appointment.
+        </p>
+      </div>
+      <div class="contact-item">
+        <h3>Face to face · £80</h3>
+        <p>
+          Book by phone. The practice’s published policy accepts cash in person
+          for face-to-face consultations.
+        </p>
+      </div>
+      <h3>Paying an invoice?</h3>
+      <p>
+        Enter the amount and purpose agreed with the practice, including any
+        applicable VAT. Home Office fees must be paid directly to the relevant
+        authority.
+      </p>
+      <p>
+        If you need help, call <a href="tel:+442083098808">020 8309 8808</a> or
+        <a href="https://wa.me/447908628240">message on WhatsApp</a>.
+      </p>
+    </div>
+    <div class="contact-box">
+      <h2>Payment details</h2>
+      <form id="payment-form">
+        <label for="payment-purpose">Purpose of payment</label
+        ><input
+          id="payment-purpose"
+          name="purpose"
+          maxlength="127"
+          required
+          placeholder="For example, telephone consultation"
+        /><label for="payment-amount">Amount in pounds (GBP)</label
+        ><input
+          id="payment-amount"
+          name="amount"
+          type="number"
+          inputmode="decimal"
+          min="0.01"
+          max="100000"
+          step="0.01"
+          required
+          aria-describedby="payment-amount-help"
+        />
+        <p id="payment-amount-help" class="smallprint">
+          Enter the full amount agreed with the practice.
+        </p>
+        <label for="payment-invoice"
+          >Invoice reference <span class="muted">(optional)</span></label
+        ><input id="payment-invoice" name="invoice" maxlength="127" /><button
+          class="button"
+          type="submit"
+          id="load-payment"
+        >
+          Continue to secure checkout
+        </button>
+      </form>
+      <p id="payment-status" role="status" aria-live="polite">
+        PayPal loads only when you continue. Review the details before approving
+        a payment.
+      </p>
+      <div id="paypal-buttons" aria-label="PayPal payment options"></div>
+      <noscript
+        ><p>
+          Enable JavaScript to use checkout, or call the practice to arrange
+          payment.
+        </p></noscript
+      >
+      <p class="smallprint">
+        Card details are handled by PayPal. BIAAP’s website does not collect or
+        store your card information.
+      </p>
+    </div>
+  </div>
+</section>
