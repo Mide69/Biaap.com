@@ -2024,3 +2024,286 @@ textarea {
     gap: 10px 20px;
   }
 }
+/* Navy is the new default. The green scheme remains available for comparison. */
+html:not([data-palette="green"]) {
+  --ink: #132b49;
+  --green: #1b3657;
+  --gold: #c8aa73;
+  --pale: #f5f7fa;
+  --muted: #536274;
+  --line: #dbe2eb;
+}
+html:not([data-palette="green"]) a:hover {
+  color: #75582f;
+}
+html:not([data-palette="green"]) .topbar {
+  color: #e4eaf2;
+}
+html:not([data-palette="green"]) .button:hover {
+  background: #284969;
+  color: #fff;
+}
+html:not([data-palette="green"]) .button.gold:hover {
+  background: #ddc38e;
+  color: var(--ink);
+}
+html:not([data-palette="green"]) .button.pale:hover {
+  color: #fff;
+}
+html:not([data-palette="green"]) .button.outline:hover {
+  border-color: #fff;
+}
+html:not([data-palette="green"]) .hero-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(10, 27, 48, 0.97) 0%,
+    rgba(10, 27, 48, 0.82) 43%,
+    rgba(10, 27, 48, 0.24) 100%
+  );
+}
+html:not([data-palette="green"]) .hero h1 em {
+  color: #dcc38f;
+}
+html:not([data-palette="green"]) .hero p {
+  color: #e2e9f1;
+}
+html:not([data-palette="green"]) .hero-caption {
+  color: #d5dfea;
+}
+html:not([data-palette="green"]) .hero .eyebrow {
+  color: #e0c38e;
+}
+html:not([data-palette="green"]) .hero-note {
+  background: rgba(10, 27, 48, 0.9);
+}
+html:not([data-palette="green"]) .trustbar {
+  background: #f7f9fc;
+}
+html:not([data-palette="green"]) .trustbar .wrap > div {
+  border-color: #dbe2eb;
+}
+html:not([data-palette="green"]) p {
+  color: #536174;
+}
+html:not([data-palette="green"]) .service-card:hover {
+  background: #eef3f9;
+}
+html:not([data-palette="green"]) .eyebrow {
+  color: #6e572b;
+}
+html:not([data-palette="green"]) h2 em {
+  color: #80652f;
+}
+html:not([data-palette="green"]) .steps article > span {
+  color: #765b2d;
+}
+html:not([data-palette="green"]) .testimonial-section {
+  background: #edf1f6;
+}
+html:not([data-palette="green"]) .consult-card {
+  background: #fcfdff;
+}
+html:not([data-palette="green"]) .play {
+  background: rgba(19, 43, 73, 0.9);
+}
+html:not([data-palette="green"]) .cta {
+  border-color: #3a526f;
+}
+html:not([data-palette="green"]) .cta .eyebrow {
+  color: #e0c38e;
+}
+html:not([data-palette="green"]) .cta p {
+  color: #d8e2ee;
+}
+html:not([data-palette="green"]) footer {
+  background: #0c2039;
+  color: #d7e2ef;
+}
+html:not([data-palette="green"]) .footgrid p,
+html:not([data-palette="green"]) .footgrid > div > a:not(.brand) {
+  color: #c2cedc;
+}
+html:not([data-palette="green"]) .footbottom {
+  border-color: #334760;
+  color: #bdcbdc;
+}
+html:not([data-palette="green"]) .brand {
+  background: #132b49;
+}
+html:not([data-palette="green"]) input,
+html:not([data-palette="green"]) select,
+html:not([data-palette="green"]) textarea {
+  border-color: #bac8d9;
+}
+html:not([data-palette="green"]) input:disabled {
+  background: #e9eef5;
+}
+html:not([data-palette="green"]) .error-summary {
+  color: var(--ink);
+}
+html:not([data-palette="green"]) .company-details p {
+  color: #c2cedc;
+}
+html:not([data-palette="green"]) .draft-notice {
+  background: var(--pale);
+}
+/* WhatsApp keeps its recognisable service colour in either palette. */
+html:not([data-palette="green"]) .whatsapp,
+html:not([data-palette="green"]) .whatsapp:hover {
+  color: #fff;
+}
+@media (max-width: 600px) {
+  html:not([data-palette="green"]) .hero-shade {
+    background: linear-gradient(
+      90deg,
+      rgba(10, 27, 48, 0.94),
+      rgba(10, 27, 48, 0.67)
+    );
+  }
+}
+
+/* Client review page: identical content and imagery, two colour treatments. */
+.comparison-hero {
+  padding: 42px 0 32px;
+  background: #f5f7fa;
+  border-bottom: 1px solid var(--line);
+}
+.comparison-hero h1 {
+  font:
+    clamp(2rem, 4vw, 3rem)/1.18 "Playfair Display",
+    Georgia,
+    serif;
+  margin: 0 0 15px;
+}
+.comparison-hero p {
+  margin-bottom: 0;
+  max-width: 80ch;
+}
+.comparison-review {
+  padding: 30px 24px 65px;
+  max-width: 1600px;
+  margin: auto;
+}
+.comparison-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.comparison-controls .button {
+  padding: 10px 20px;
+}
+.comparison-device {
+  display: flex;
+  gap: 10px;
+}
+.comparison-device button[aria-pressed="true"] {
+  background: #132b49;
+  color: white;
+}
+.comparison-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.comparison-panel {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  padding: 18px;
+  min-width: 0;
+}
+.comparison-panel h2 {
+  font-size: 1.5rem;
+  margin: 0 0 10px;
+}
+.comparison-panel p {
+  font-size: 0.9375rem;
+  margin-bottom: 15px;
+}
+.palette-swatches {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 12px 0 17px;
+}
+.palette-swatches span {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #abb7c5;
+  border-radius: 50%;
+}
+.palette-swatches .green {
+  background: #102f2c;
+}
+.palette-swatches .navy {
+  background: #132b49;
+}
+.palette-swatches .white {
+  background: #fff;
+}
+.palette-swatches .gold-old {
+  background: #d7b67d;
+}
+.palette-swatches .gold-new {
+  background: #c8aa73;
+}
+.comparison-frame {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  max-width: 100%;
+  margin: auto;
+}
+.comparison-frame iframe {
+  display: block;
+  border: 0;
+  transform-origin: top left;
+  max-width: none;
+}
+.comparison-open {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.comparison-verdict {
+  margin-top: 30px;
+  background: #f5f7fa;
+  padding: 25px;
+  border-left: 4px solid #c8aa73;
+}
+.comparison-verdict h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+.comparison-verdict p {
+  max-width: 90ch;
+  margin: 0;
+}
+@media (max-width: 800px) {
+  .comparison-columns {
+    grid-template-columns: 1fr;
+  }
+  .comparison-review {
+    padding: 24px 16px 45px;
+  }
+  .comparison-panel {
+    padding: 14px;
+  }
+}
+html:not([data-palette="green"]) .textlink {
+  border-color: #aebdd0;
+}
+html:not([data-palette="green"]) .steps article {
+  border-color: #b9c7d9;
+}
+html:not([data-palette="green"]) .button.outline {
+  border-color: #a6b7cb;
+}
+html:not([data-palette="green"]) select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23132b49'/%3E%3C/svg%3E");
+}
