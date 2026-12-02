@@ -1,5 +1,11 @@
 # Verification record — 2 December 2026
 
+## Palette comparison update
+
+Source commit `49e962c14468e197bf57b2d0cfe24de0b6a98b3a` adds navy as the default, preserves green with a URL parameter and adds `/design-comparison/`. The production build produces 27 pages and all 18 Node checks pass, including key navy text contrast combinations. Manual Chrome review confirmed both desktop previews use matching content and imagery, mobile previews switch correctly, and full-version links are available. Preview iframes are inert and hidden from the accessibility tree; accessible full-version links provide exploration.
+
+GitHub Actions run `46966225258` is still installing browser engines at the time of this record. Its 171 configured browser cases must not be described as passed until the run completes. The earlier 147-case result below applies to the previous implementation, not to this palette update. No Vercel deployment or real payment was performed in this update.
+
 ## Completed
 
 Production build: passed (`npm run build`). Automated Node tests: 10 passed, 0 failed (`npm test`). JavaScript syntax checks and Prettier formatting: passed.

@@ -36,6 +36,10 @@ The original website's logo and favicon are downloaded assets. Founder photograp
 
 Design references reviewed were Richmond Chambers (service organisation), Fragomen (editorial presentation), and DavidsonMorris (clear consultation access). This is an original design, not a reproduction of their templates, content or brand.
 
+## Colour review
+
+Navy, white and restrained gold is the default palette. Open `/design-comparison/` for side-by-side desktop and mobile previews. The original green treatment is preserved at `/?palette=green`; `/?palette=navy` explicitly selects the new treatment. Review links preserve the selected palette across internal pages, without cookies or browser storage. The original logo, Open Sans and Playfair Display fonts, courthouse photograph, content and layout remain shared. The comparison page and explicit palette variants are marked noindex. The recommendation for navy is an aesthetic judgement about a more formal legal presentation, not a measured conversion claim or a claim that the reference websites use identical colours.
+
 Some original content uses obsolete immigration terminology. Historic rules, subjective success percentages and unsupported same-day promises are not presented as current claims. The fee schedule is labelled as the published 2025–2026 scale. The practice should confirm fees, VAT, regulatory disclosures, complaints terms and its full privacy policy before replacing its current domain. No regulatory number, accreditation, success rate or client outcome has been invented.
 
 ## UK accessibility, privacy and disclosure review
