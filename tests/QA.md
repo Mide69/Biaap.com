@@ -1,10 +1,12 @@
 # Verification record — 2 December 2026
 
-## Palette comparison update
+## Final navy design review
 
-Source commit `49e962c14468e197bf57b2d0cfe24de0b6a98b3a` adds navy as the default, preserves green with a URL parameter and adds `/design-comparison/`. The production build produces 27 pages and all 18 Node checks pass, including key navy text contrast combinations. Manual Chrome review confirmed both desktop previews use matching content and imagery, mobile previews switch correctly, and full-version links are available. Preview iframes are inert and hidden from the accessibility tree; accessible full-version links provide exploration.
+The navy design is applied throughout the site, with decorative courthouse inner-page headers, consistent SVG service icons, consultation cards and homepage FAQs. Original typography, logo, founder photographs, video choices and contact/payment details are preserved. The homepage video-card eyebrow contrast failure from palette run `46966225258` was corrected explicitly; that earlier run recorded 150 passed and 21 failed cases and is not a passing result.
 
-GitHub Actions run `46966225258` is still installing browser engines at the time of this record. Its 171 configured browser cases must not be described as passed until the run completes. The earlier 147-case result below applies to the previous implementation, not to this palette update. No Vercel deployment or real payment was performed in this update.
+GitHub Actions run `46972203092` for source `7a2664e4b4fa3bb9cb1bacc0cd0dca9394420659` passed all **171 browser cases (1.9m)** across Chromium, Firefox and WebKit, and all 18 Node checks. The runner is pinned to Ubuntu 24.04 after the previous latest-runner image incurred a long dependency installation. No browser or axe rules were disabled. The subsequent service-directory icon-only source `cf8a548a7e263e62215a8d9a56c9529fc7a35442` passed the production build, 18 Node checks and the local Chrome **44/44** accessibility/layout matrix. Its three-engine run `46972426186` is in progress at the time of this record.
+
+Manual visual review covered the navy homepage and courthouse hero, services, practice profile and contact page. All 27 pages build. The comparison route remains a non-indexed review tool. This is technical verification, not certification of full accessibility or legal compliance. Policy drafts and professional authorisation still need client review. No Vercel deployment or real payment was performed in this update.
 
 ## Completed
 
