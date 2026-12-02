@@ -9,8 +9,8 @@ function walk(dir) {
   );
 }
 const pages = walk(root).filter((p) => p.endsWith("index.html"));
-test("all 22 pages include accessible page structure and original branding", () => {
-  assert.equal(pages.length, 22);
+test("all 26 pages include accessible page structure and original branding", () => {
+  assert.equal(pages.length, 26);
   for (const p of pages) {
     const s = readFileSync(p, "utf8");
     assert.match(s, /<html lang="en">/);

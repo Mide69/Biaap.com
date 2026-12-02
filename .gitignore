@@ -5,3 +5,6 @@ dist/
 !.env.example
 .openai/
 qa-results/
+
+playwright-report/
+test-results/

@@ -1917,3 +1917,110 @@ h3 {
     background-position: center 65%;
   }
 }
+/* Accessibility and privacy improvements. */
+html {
+  scroll-padding-top: 150px;
+}
+:focus-visible {
+  scroll-margin-top: 150px;
+  scroll-margin-bottom: 90px;
+}
+main {
+  overflow-wrap: break-word;
+}
+main p,
+main li {
+  max-width: 75ch;
+}
+.error-summary {
+  border: 3px solid #9b2424;
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 24px;
+  color: #102f2c;
+}
+.error-summary h3 {
+  margin-top: 0;
+}
+.error-summary a {
+  text-decoration: underline;
+}
+[aria-invalid="true"] {
+  border: 2px solid #9b2424;
+}
+.company-details {
+  padding-top: 35px;
+}
+.company-details p {
+  color: #c5d4c9;
+  font-size: 0.875rem;
+  max-width: 90ch;
+}
+.footbottom {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.footbottom > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.footbottom a {
+  margin: 0;
+}
+.media-notice,
+.form-help {
+  font-size: 0.9375rem;
+}
+.media-stop {
+  margin-top: 12px;
+}
+.draft-notice {
+  border-left: 5px solid #8a6d30;
+  background: #f1f4f0;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+.service-icon,
+.play {
+  user-select: none;
+}
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+@media (forced-colors: active) {
+  .button,
+  .whatsapp,
+  .service-card {
+    border: 2px solid ButtonText;
+  }
+  .hero-shade {
+    background: Canvas;
+  }
+  .hero-photo {
+    display: none;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media (max-width: 600px) {
+  h2 {
+    font-size: clamp(1.7rem, 7.5vw, 2.3rem);
+  }
+  .contact-item h2 {
+    font-size: clamp(1.6rem, 7.5vw, 2.2rem);
+  }
+  .footbottom > div {
+    gap: 10px 20px;
+  }
+}

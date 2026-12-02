@@ -1,6 +1,6 @@
 # BIAAP website
 
-A 22-page redesign for Brightway Immigration and Asylum Practitioners. Original branding, founder photographs, verified contact details and six original video links are retained. The site builds to plain HTML, CSS and JavaScript with no production JavaScript dependencies.
+A 26-page redesign for Brightway Immigration and Asylum Practitioners. Original branding, founder photographs, verified contact details and six original video links are retained. The site builds to plain HTML, CSS and JavaScript with no production JavaScript dependencies.
 
 ## Develop and build
 
@@ -24,9 +24,9 @@ The consultation form validates the input and prepares an email in the visitor's
 
 ## Verification
 
-Run `npm run check` for the production build and ten automated tests covering page structure, links/assets, branding, contact details, local fonts, responsive/focus styles, payment input validation and mocked PayPal completion, pending and cancellation cases. Browser audit details and limitations are recorded in `tests/QA.md`.
+Run `npm run check` for the production build and automated tests covering page structure, links/assets, branding, contact details, local fonts, responsive/focus styles, payment input validation and mocked PayPal completion, pending and cancellation cases. Browser audit details and limitations are recorded in `tests/QA.md`.
 
-For the local browser audit, run `npm run build` then `node scripts/prepare-browser-audit.mjs` and open `/qa/`. The audit runs axe-core against all 22 desktop pages plus six key routes at 320, 375 and 768 pixels. The audit page is not copied by the production build; rebuilding removes it. No test initiates payment.
+For the local browser audit, run `npm run build` then `node scripts/prepare-browser-audit.mjs` and open `/qa/`. The audit runs axe-core against all 26 desktop pages plus six key routes at 320, 375 and 768 pixels. The audit page is not copied by the production build; rebuilding removes it. No test initiates payment.
 
 ## Verified sources and content
 
@@ -37,3 +37,11 @@ The original website's logo and favicon are downloaded assets. Founder photograp
 Design references reviewed were Richmond Chambers (service organisation), Fragomen (editorial presentation), and DavidsonMorris (clear consultation access). This is an original design, not a reproduction of their templates, content or brand.
 
 Some original content uses obsolete immigration terminology. Historic rules, subjective success percentages and unsupported same-day promises are not presented as current claims. The fee schedule is labelled as the published 2025–2026 scale. The practice should confirm fees, VAT, regulatory disclosures, complaints terms and its full privacy policy before replacing its current domain. No regulatory number, accreditation, success rate or client outcome has been invented.
+
+## UK accessibility, privacy and disclosure review
+
+The implementation targets WCAG 2.2 AA, with a voluntary accessibility statement for this private service provider. UK public-sector accessibility regulations have not been asserted to apply. See `docs/UK-REVIEW.md` for the scope and matters requiring approval. Companies House identity is displayed. Privacy and complaints policies are explicitly drafts pending client approval. These drafts do not constitute an assurance of UK GDPR, Equality Act, PECR or professional-regulatory compliance.
+
+Third-party YouTube images and players are blocked during ordinary browsing. Video players load only after an explicit, per-video choice and can be unloaded. Fonts and posters are local. No blanket cookie consent or mandatory marketing consent is imposed. PayPal loads only when a visitor requests checkout.
+
+The compatibility suite (`npm run test:browsers`) covers Chromium, Firefox and WebKit, all 26 desktop routes, six key routes at three narrow widths, keyboard navigation, enquiry validation, search, preselection, video controls and text spacing. The GitHub Actions workflow builds, runs unit checks, installs those engines and executes the suite without repository secrets. Results must be checked in the actual workflow run; a configured test is not a passing test.

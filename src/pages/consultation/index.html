@@ -46,11 +46,41 @@
         This form prepares an email to info@biaap.com. Review and send it from
         your email application.
       </p>
-      <form id="enquiry-form">
-        <label for="name">Your name</label
+      <p class="form-help" id="enquiry-help">
+        Fields marked required are needed to prepare your message. We do not
+        submit this form to a server. Review our
+        <a href="/privacy/">draft privacy notice</a> before sending an email.
+      </p>
+      <noscript
+        ><p>
+          This enquiry form needs JavaScript. Please
+          <a href="mailto:info@biaap.com">email info@biaap.com</a> or call
+          <a href="tel:+442083098808">020 8309 8808</a>.
+        </p>
+        <style>
+          #enquiry-form {
+            display: none;
+          }
+        </style></noscript
+      >
+      <form
+        id="enquiry-form"
+        method="post"
+        action="mailto:info@biaap.com"
+        enctype="text/plain"
+        aria-describedby="enquiry-help"
+      >
+        <div
+          class="error-summary"
+          id="error-summary"
+          role="alert"
+          tabindex="-1"
+          hidden
+        ></div>
+        <label for="name">Your name (required)</label
         ><input id="name" name="name" autocomplete="name" required /><label
           for="email"
-          >Email address</label
+          >Email address (required)</label
         ><input
           id="email"
           name="email"
@@ -79,8 +109,10 @@
         ><select id="type" name="type">
           <option value="telephone">Telephone / WhatsApp — £52</option>
           <option value="in-person">In person — £80</option></select
-        ><label for="message">Briefly tell us about your enquiry</label
+        ><label for="message"
+          >Briefly tell us about your enquiry (required)</label
         ><textarea
+          maxlength="2000"
           id="message"
           name="message"
           rows="5"
@@ -91,7 +123,7 @@
           ><input type="checkbox" required /> I understand that this prepares an
           email and does not confirm an appointment.</label
         ><button class="button" type="submit">Prepare my email enquiry</button>
-        <p class="smallprint" id="form-status" role="status">
+        <p class="smallprint" tabindex="-1" id="form-status" role="status">
           You can review the message in your email app before sending. You can
           also call or WhatsApp us directly.
         </p>
